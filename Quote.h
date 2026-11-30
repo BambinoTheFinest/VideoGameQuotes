@@ -9,6 +9,8 @@ struct Quote
 	std::string media;
 };
 
+long long getUnixTimestamp();
+
 // Creates vector from .txt file
 std::vector<Quote> createList(std::string& filepath);
 

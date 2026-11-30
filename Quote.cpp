@@ -1,8 +1,6 @@
-#include <atomic>
 #include <chrono>
 #include <fstream>
 #include <iostream>
-#include <thread>
 
 #include "Quote.h"
 
@@ -10,6 +8,11 @@ std::ostream& operator<<(std::ostream& os, const Quote& entry)
 {
     os << "\"" << entry.quote << "\" - " << entry.author << " (" << entry.media << ")";
     return os;
+}
+
+long long getUnixTimestamp() {
+    auto now = std::chrono::system_clock::now();
+    return std::chrono::duration_cast<std::chrono::seconds>(now.time_since_epoch()).count();
 }
 
 std::vector<Quote> createList(std::string& filepath)
@@ -100,34 +103,19 @@ void memoryGame(Quote& selection)
 
 void typeTest(Quote& selection)
 {
-    // Splits into threads with atomic
-    std::atomic<int> seconds{ 0 };
-    std::atomic<bool> inputReceived{ false };
-
-    // Start the timer in a separate thread (CRAZY)
-    std::thread timer([&]() {
-        while (!inputReceived) {
-            std::this_thread::sleep_for(std::chrono::seconds(1));
-            if (!inputReceived) {
-                seconds++;
-            }
-        }
-    });
-
     std::string userInput;
+
+    long long startTime = getUnixTimestamp();
 
     // Gives quote if you want to type along
     std::cout << "\n\nTry to type (or not): " << std::endl;
     std::cout << selection.quote << std::endl;
-    std::getline(std::cin >> std::ws, userInput); 
+    std::getline(std::cin >> std::ws, userInput);
 
-    // Cancels other thread
-    inputReceived = true;
-    // Clean up so the timer thread ends officially
-    timer.join();
+    long long endTime = getUnixTimestamp();
 
     std::cout << "\nYou entered: " << userInput;
-    std::cout << "\nTime elapsed: " << seconds << " seconds" << std::endl;
+    std::cout << "\nTime elapsed: " << endTime - startTime << " seconds" << std::endl;
 
     // Basic check for if you typed along
     if (userInput == selection.quote)
