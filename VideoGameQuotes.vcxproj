@@ -127,14 +127,14 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="VideoGameQuotes.cpp" />
-  </ItemGroup>
-  <ItemGroup>
     <Text Include="vquotes.txt" />
-    <Text Include="VGquotes.txt" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="vquotes.h" />
+    <ClCompile Include="Main.cpp" />
+    <ClCompile Include="Quote.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Quote.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
